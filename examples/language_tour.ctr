@@ -1,0 +1,45 @@
+# Every feature of the rule language in one file. It compiles, but it is not a useful
+# configuration: it is here so that the examples in docs/LANGUAGE.md stay true.
+
+bus a 500000
+bus b 125000 listen
+pass a>b
+drop b>a
+var rpm
+var gear = 3
+var count
+
+on a 0x280 as engine
+    rpm = le(16, 16) / 4
+    drop
+
+on b 0x18FEF100 ext
+    ext = 0
+    id = id & 0x7FF
+
+on a 0x100 mask 0x7F0
+    d[3] = sle(16, 12) + sbe(7, 16)
+    le(16, 12) = rpm
+    be(7, 16) = abs(rpm - 3000)
+    dlc = 6
+    out1 = in1 > 6000 && vin > 9000
+    out2 = !(in2 > 6000) || ms < 1000
+    if d[0] == 1
+        gear = map(d[1], 0: 0x50, 7: 0x52, 8: 0x4E, 0x44)
+    else
+        gear = min(max(d[1] >> 4, 1), 8) % 7 ^ 0b101 | ~d[2] & 0x0F
+    end
+    d[7] = xorsum(0, 6) + sum(0, 6)
+
+every 10 ms send b 0x0C9
+    if age(engine) > 200
+        skip
+    end
+    count = (count + 1) & 15
+    le(48, 4) = count
+    d[7] = crc8(0, 6, 0x1D, 0xFF, 0xFF)
+
+every 100 ms send a 0x3D0 dlc 4 data 01 00 FF
+
+every 20 ms send b 0x18FF0001 ext as keepalive
+    d[0] = -gear * 39 / 10

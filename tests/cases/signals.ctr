@@ -1,0 +1,14 @@
+bus a 500000
+bus b 250000
+var v
+on a 0x100 mask 0x7F0
+    v = sle(0, 12)
+    d[4] = v / 0
+    d[5] = v >> 4
+    be(7, 12) = 0xABC
+    le(28, 8) = 0x5A
+    dlc = 6
+on a 0x18FF0001 ext
+    ext = 0
+    id = id & 0x7FF
+    d[0] = sbe(7, 8) < 0

@@ -1,0 +1,33 @@
+host/cantr
+host/cantr-simdev
+tests/fuzz
+fw/ch32/*.elf
+fw/ch32/*.bin
+fw/ch32/*.hex
+fw/ch32/*.lst
+fw/ch32/*.map
+fw/ch32/*.ld
+fw/ch32/board.h
+hw/build/
+hw/__pycache__/
+hw/*-backups/
+hw/.history/
+*.kicad_prl
+*.lck
+
+# cantr-gui (gui/)
+gui/build/
+gui/tests/build/
+gui/cantr-gui
+gui/cantr-gui.exe
+gui/dist/
+gui/tools/win/SDL2-*
+gui/tools/win/*.tar.gz
+gui/tools/linux/.cache/
+gui/build-mac-deps/
+gui/build-mac/
+
+# Manufacturers' datasheets: their copyright, not redistributed. See hw/datasheets/README.md.
+hw/datasheets/*.pdf
+hw/datasheets/*.txt
+docs/datasheets/

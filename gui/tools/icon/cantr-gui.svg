@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <rect width="256" height="256" rx="46" fill="#1a1d23"/>
+  <!-- the two buses -->
+  <path d="M36 48 H220 M36 208 H220" fill="none" stroke="#3884de" stroke-width="20" stroke-linecap="round"/>
+  <!-- the module between them -->
+  <path d="M128 48 V80 M128 176 V208" fill="none" stroke="#3884de" stroke-width="16"/>
+  <rect x="72" y="76" width="112" height="104" rx="14" fill="#22262e" stroke="#3884de" stroke-width="14"/>
+  <!-- which way the frames go -->
+  <path d="M128 98 V134" fill="none" stroke="#e2e8f0" stroke-width="20" stroke-linecap="round"/>
+  <path d="M96 124 H160 L128 162 Z" fill="#e2e8f0" stroke="#e2e8f0" stroke-width="6" stroke-linejoin="round"/>
+</svg>

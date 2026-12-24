@@ -1,0 +1,48 @@
+# Worked example of a gearbox swap. The message layouts are made up to show the
+# language; they are not a real car. Replace them with what you find on your own buses.
+#
+# Bus a is the car (engine ECU, ABS, dash). Bus b is the new gearbox.
+
+bus a 500000
+bus b 500000
+
+pass a>b            # unmatched frames from the car go to the gearbox
+drop b>a            # nothing from the gearbox reaches the car unless a rule sends it
+
+var rpm             # engine speed, rpm
+var torque          # engine torque, Nm
+var gear            # gear as the new gearbox reports it
+var count = 0       # rolling counter for the message we build
+
+# Engine speed: the car sends rpm * 4 in bytes 2-3, low byte first. Remember it, and do
+# not pass the car's own message on (the gearbox wants a different one, built below).
+on a 0x280 as engine
+    rpm = le(16, 16) / 4
+    torque = d[1] * 39 / 10
+    drop
+
+# The gearbox wants ID 0x0C9 every 10 ms: rpm * 8 in bytes 1-2, high byte first, torque
+# in byte 3 with an offset of 50 Nm, a 4-bit counter in the low half of byte 6 and a
+# CRC-8 (SAE J1850) of bytes 0-6 in byte 7.
+every 10 ms send b 0x0C9 dlc 8
+    if age(engine) > 200        # the car has gone quiet: say nothing
+        skip
+    end
+    be(15, 16) = rpm * 8
+    d[3] = min(torque + 50, 255)
+    count = (count + 1) & 15
+    le(48, 4) = count
+    d[7] = crc8(0, 6, 0x1D, 0xFF, 0xFF)
+
+# Wheel speed keeps its layout but the gearbox expects it on another ID.
+on a 0x1A0
+    id = 0x4B0
+
+# Gear position from the gearbox: translate its codes to the ones the dash understands,
+# send it to the car as ID 0x540, and switch the reverse lamp on output 1.
+on b 0x3E8
+    gear = d[0] & 0x0F
+    out1 = gear == 7
+    id = 0x540
+    d[0] = map(gear, 0: 0x50, 7: 0x52, 8: 0x4E, 9: 0x44, 0x40 + gear)
+    d[7] = xorsum(0, 6)

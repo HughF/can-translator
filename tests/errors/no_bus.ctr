@@ -1,0 +1,2 @@
+# expect: no 'bus' line
+on a 0x100

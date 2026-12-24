@@ -1,0 +1,14 @@
+# The rewrite from BX Project's CITM02 sketch, as a rule file.
+#
+# A Land Rover infotainment screen (FCDIM) is fitted in a harness behind the translator.
+# The car sends its configuration in ID 0x400. When byte 0 is 1, byte 1 is the vehicle
+# type. Replace it with 0x14 (L320) so the screen behaves as if it were in that model.
+# Everything else passes both ways unchanged.
+
+bus a 125000        # car side
+bus b 125000        # screen side
+
+on a 0x400
+    if d[0] == 1
+        d[1] = 0x14
+    end

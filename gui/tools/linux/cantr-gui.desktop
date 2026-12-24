@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=CAN Translator
+Comment=Configure the CAN translator module
+Exec=cantr-gui
+Icon=cantr-gui
+Categories=Development;Engineering;
+Terminal=false
