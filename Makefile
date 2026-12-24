@@ -9,7 +9,7 @@ test: all
 	tests/run.sh
 	tests/link.sh
 	$(CC) -std=c11 -O1 -g -fsanitize=address,undefined -fno-sanitize-recover=all \
-		-DCTR_PARANOID -D_DEFAULT_SOURCE -o tests/fuzz tests/fuzz.c host/ctr_compile.c core/ctr_engine.c
+		-DCTR_PARANOID -D_DEFAULT_SOURCE -D_DARWIN_C_SOURCE -o tests/fuzz tests/fuzz.c host/ctr_compile.c core/ctr_engine.c
 	tests/fuzz 200000 1
 
 fw:
