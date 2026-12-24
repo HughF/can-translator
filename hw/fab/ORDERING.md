@@ -49,8 +49,8 @@ firmware has never run on a chip.
 | Option | Value |
 |---|---|
 | Side | top only (every part is on the top) |
-| Parts placed by JLCPCB | 89 placements, 40 BOM lines |
-| Basic / Extended lines | 21 / 19 |
+| Parts placed by JLCPCB | 89 placements, 41 BOM lines |
+| Basic / Extended lines | 26 / 15 |
 | Through-hole part in the BOM | J3, the 5-pin debug header. Delete its BOM line if you would sooner fit it yourself |
 | Tooling holes | added by JLCPCB |
 
@@ -74,9 +74,38 @@ Every line was in stock for 5 boards. The three thinnest:
 
 Parts only, from JLCPCB's listed prices; boards, assembly, stencil and shipping are extra:
 
-| Boards | Parts | Extended-part fees (19 x $3) | Total | Per board |
+| Boards | Parts | Extended-part fees (15 x $3) | Total | Per board |
 |---|---|---|---|---|
-| 5 | $43.73 | $57.00 | $100.73 | $20.15 |
-| 10 | $77.75 | $57.00 | $134.75 | $13.48 |
+| 5 | $44.01 | $45.00 | $89.01 | $17.80 |
+| 10 | $78.30 | $45.00 | $123.30 | $12.33 |
 
 J1 is not in these figures.
+
+## Extended parts
+
+JLCPCB charges a $3 loading fee for each BOM line that is not in its Basic list. The
+Basic list is small (351 parts on 2026-12-24, mostly resistors and capacitors), so the
+whole list was read and every Extended line on this board compared with it.
+
+Changed to Basic parts, with no change to the board's copper:
+
+| Parts | Was | Now | Note |
+|---|---|---|---|
+| D1, D5, D14, D15 | SS110, 100 V 1 A | SS210 (C14996), 100 V 2 A | same SMA package |
+| D12, D13 | BAT54S | BAV99 (C2500) | same SOT-23 pinning; clamps at 3.9 V instead of 3.6 V, with less leakage |
+| D6, D8, D9 | yellow-green LED | white, KT-0603W (C2290) | resistors R11, R13, R14 now 220 ohm |
+| D7 | yellow LED | red, KT-0603R (C2286) | |
+
+Still Extended, 15 lines:
+
+| Parts | Why |
+|---|---|
+| U1 MCU, U5 / U6 CAN transceivers, U4 / U8 USB protection, U2 buck regulator, J2 USB-C, SW1, F1, L1, D10 / D11 CAN protection, D2 33 V TVS | nothing of the kind is in the Basic list |
+| Q1, Q2 (60 V, 2 A) | the Basic FETs are 30 V (AO3400A) or 115 mA (2N7002) |
+| C1, C2 (2.2 uF 100 V) | Basic has 2.2 uF 50 V in the same size (C50254). It would save $3 but leaves little margin on a 24 V vehicle, and loses more capacitance under bias |
+| C3 (100 nF 100 V 0603) | Basic has it only in 0805 (C28233): needs a footprint change |
+| U3 (3.3 V regulator, SOT-23-5) | Basic has XC6206P332MR (C5446, 200 mA, 6 V maximum input) in SOT-23-3: needs a footprint change, and its input limit is close to the 5.27 V rail |
+| J3 debug header | delete its BOM line and fit it yourself to save the fee |
+
+D2's stock is thin (44). The same part number from another maker, C19077586, had 39,184
+in stock; its datasheet has not been read.

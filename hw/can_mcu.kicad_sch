@@ -10532,7 +10532,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1k"
+		(property "Value" "220"
 			(at 256.54 163.83 0)
 			(effects
 				(font
@@ -10568,7 +10568,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C21190"
+		(property "LCSC" "C22962"
 			(at 254 162.56 0)
 			(hide yes)
 			(effects
@@ -10577,7 +10577,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF1001T5E"
+		(property "MPN" "0603WAF2200T5E"
 			(at 254 162.56 0)
 			(hide yes)
 			(effects
@@ -10754,7 +10754,7 @@
 				)
 			)
 		)
-		(property "Description" "green LED, PWR"
+		(property "Description" "white LED, PWR"
 			(at 254 205.74 0)
 			(hide yes)
 			(effects
@@ -10763,7 +10763,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C965805"
+		(property "LCSC" "C2290"
 			(at 254 205.74 0)
 			(hide yes)
 			(effects
@@ -10772,7 +10772,7 @@
 				)
 			)
 		)
-		(property "MPN" "XL-1608SYGC-06"
+		(property "MPN" "KT-0603W"
 			(at 254 205.74 0)
 			(hide yes)
 			(effects
@@ -10781,7 +10781,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "XINGLIGHT"
+		(property "Manufacturer" "KENTO"
 			(at 254 205.74 0)
 			(hide yes)
 			(effects
@@ -11146,7 +11146,7 @@
 				)
 			)
 		)
-		(property "Description" "yellow LED, STATUS"
+		(property "Description" "red LED, STATUS"
 			(at 299.72 205.74 0)
 			(hide yes)
 			(effects
@@ -11155,7 +11155,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C965802"
+		(property "LCSC" "C2286"
 			(at 299.72 205.74 0)
 			(hide yes)
 			(effects
@@ -11164,7 +11164,7 @@
 				)
 			)
 		)
-		(property "MPN" "XL-1608UYC-06"
+		(property "MPN" "KT-0603R"
 			(at 299.72 205.74 0)
 			(hide yes)
 			(effects
@@ -11173,7 +11173,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "XINGLIGHT"
+		(property "Manufacturer" "KENTO"
 			(at 299.72 205.74 0)
 			(hide yes)
 			(effects
@@ -11259,7 +11259,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1k"
+		(property "Value" "220"
 			(at 347.98 163.83 0)
 			(effects
 				(font
@@ -11295,7 +11295,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C21190"
+		(property "LCSC" "C22962"
 			(at 345.44 162.56 0)
 			(hide yes)
 			(effects
@@ -11304,7 +11304,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF1001T5E"
+		(property "MPN" "0603WAF2200T5E"
 			(at 345.44 162.56 0)
 			(hide yes)
 			(effects
@@ -11481,7 +11481,7 @@
 				)
 			)
 		)
-		(property "Description" "green LED, A"
+		(property "Description" "white LED, A"
 			(at 345.44 205.74 0)
 			(hide yes)
 			(effects
@@ -11490,7 +11490,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C965805"
+		(property "LCSC" "C2290"
 			(at 345.44 205.74 0)
 			(hide yes)
 			(effects
@@ -11499,7 +11499,7 @@
 				)
 			)
 		)
-		(property "MPN" "XL-1608SYGC-06"
+		(property "MPN" "KT-0603W"
 			(at 345.44 205.74 0)
 			(hide yes)
 			(effects
@@ -11508,7 +11508,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "XINGLIGHT"
+		(property "Manufacturer" "KENTO"
 			(at 345.44 205.74 0)
 			(hide yes)
 			(effects
@@ -11594,7 +11594,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1k"
+		(property "Value" "220"
 			(at 393.7 163.83 0)
 			(effects
 				(font
@@ -11630,7 +11630,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C21190"
+		(property "LCSC" "C22962"
 			(at 391.16 162.56 0)
 			(hide yes)
 			(effects
@@ -11639,7 +11639,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF1001T5E"
+		(property "MPN" "0603WAF2200T5E"
 			(at 391.16 162.56 0)
 			(hide yes)
 			(effects
@@ -11816,7 +11816,7 @@
 				)
 			)
 		)
-		(property "Description" "green LED, B"
+		(property "Description" "white LED, B"
 			(at 391.16 205.74 0)
 			(hide yes)
 			(effects
@@ -11825,7 +11825,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C965805"
+		(property "LCSC" "C2290"
 			(at 391.16 205.74 0)
 			(hide yes)
 			(effects
@@ -11834,7 +11834,7 @@
 				)
 			)
 		)
-		(property "MPN" "XL-1608SYGC-06"
+		(property "MPN" "KT-0603W"
 			(at 391.16 205.74 0)
 			(hide yes)
 			(effects
@@ -11843,7 +11843,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "XINGLIGHT"
+		(property "Manufacturer" "KENTO"
 			(at 391.16 205.74 0)
 			(hide yes)
 			(effects

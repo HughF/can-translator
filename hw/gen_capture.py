@@ -34,7 +34,7 @@ C1206 = 'Capacitor_SMD:C_1206_3216Metric'
 TPFP = 'TestPoint:TestPoint_Pad_D1.5mm'
 
 # value -> (LCSC, MPN, manufacturer)
-RES = {'22': ('C23345', '0603WAF220JT5E'), '100': ('C22775', '0603WAF1000T5E'), '1k': ('C21190', '0603WAF1001T5E'), '5.1k': ('C23186', '0603WAF5101T5E'),
+RES = {'22': ('C23345', '0603WAF220JT5E'), '220': ('C22962', '0603WAF2200T5E'), '100': ('C22775', '0603WAF1000T5E'), '1k': ('C21190', '0603WAF1001T5E'), '5.1k': ('C23186', '0603WAF5101T5E'),
        '10k': ('C25804', '0603WAF1002T5E'), '22k': ('C31850', '0603WAF2202T5E'), '33k': ('C4216', '0603WAF3302T5E'),
        '30k': ('C22984', '0603WAF3002T5E'), '100k': ('C25803', '0603WAF1003T5E'), '1M': ('C22935', '0603WAF1004T5E')}
 CAP = {'33p': ('C1663', 'CL10C330JB8NNNC', 'Samsung', C0603), '4.7n': ('C53987', '0603B472K500NT', 'FH', C0603),
@@ -66,9 +66,9 @@ def C(sheet, x, y, ref, val, a, b, desc=''):
 
 def SCH(sheet, x, y, ref, k, a, desc, lib='Device:D_Schottky', rot=0):
     """Schottky: k = cathode net (pin 1), a = anode net"""
-    parts = {'SS110': ('SS110', 'Diode_SMD:D_SMA', F('C2482', 'SS110', 'MDD', desc)),
+    parts = {'SS210': ('SS210', 'Diode_SMD:D_SMA', F('C14996', 'SS210', 'MDD', desc)),
              'B5819W': ('B5819W', 'Diode_SMD:D_SOD-123', F('C8598', 'B5819W SL', 'CJ', desc))}
-    name = 'B5819W' if ref in ('D3', 'D4') else 'SS110'
+    name = 'B5819W' if ref in ('D3', 'D4') else 'SS210'
     val, fp, f = parts[name]
     return put(sheet, x, y, ref, lib, val, fp, {1: k, 2: a}, rot=rot, fields=f)
 
@@ -81,7 +81,7 @@ def TP(sheet, x, y, ref, net, name):
 SH = 'power'
 put(SH, 45.72, 55.88, 'F1', 'Device:Polyfuse', '500mA 60V', 'Fuse:Fuse_1812_4532Metric', {1: 'VIN', 2: 'VIN_F'}, rot=90,
     fields=F('C70113', 'mSMD050-60V', 'TECHFUSE', 'resettable fuse, 0.5 A hold'))
-SCH(SH, 86.36, 55.88, 'D1', 'VPROT', 'VIN_F', 'reverse-polarity series diode, 100 V 1 A', rot=180)
+SCH(SH, 86.36, 55.88, 'D1', 'VPROT', 'VIN_F', 'reverse-polarity series diode, 100 V 2 A', rot=180)
 put(SH, 121.92, 55.88, 'D2', 'Device:D_TVS', 'SMBJ33A', 'Diode_SMD:D_SMB', {1: 'VPROT', 2: 'GND'}, rot=0,
     fields=F('C224019', 'SMBJ33A', 'Littelfuse', 'TVS 33 V stand-off, 600 W'))
 C(SH, 154.94, 73.66, 'C1', '2.2u 100V', 'VPROT', 'GND', 'buck input')
@@ -93,7 +93,7 @@ put(SH, 256.54, 68.58, 'U2', 'Regulator_Switching:LMR16006YQ', 'LMR16006XDDCR', 
     {1: 'CB', 2: 'GND', 3: 'FB', 4: 'EN', 5: 'VPROT', 6: 'SW'},
     fields=F('C87080', 'LMR16006XDDCR', 'Texas Instruments', '60 V 0.6 A buck, 700 kHz'))
 C(SH, 294.64, 50.8, 'C4', '470n', 'CB', 'SW', 'bootstrap')
-SCH(SH, 307.34, 83.82, 'D5', 'SW', 'GND', 'buck catch diode, 100 V 1 A', rot=0)
+SCH(SH, 307.34, 83.82, 'D5', 'SW', 'GND', 'buck catch diode, 100 V 2 A', rot=0)
 put(SH, 332.74, 66.04, 'L1', 'Device:L', '33uH', 'Inductor_SMD:L_Sunlord_SWPA6045S', {1: 'SW', 2: 'VBUCK'}, rot=90,
     fields=F('C83451', 'SWPA6045S330MT', 'Sunlord', 'Isat 1.65 A, DCR 178 mOhm max'))
 C(SH, 355.6, 73.66, 'C5', '22u 25V', 'VBUCK', 'GND', 'buck output')
@@ -164,15 +164,16 @@ R(SH, 375.92, 124.46, 'R10', '1M', 'SHIELD', 'GND', 'shield bleed')
 C(SH, 396.24, 124.46, 'C20', '4.7n', 'SHIELD', 'GND', 'shield HF to ground')
 # LEDs: MCU drives the cathode side low
 for k, (ref, rref, name, net, val, lcsc, mpn) in enumerate([
-        ('D6', 'R11', 'PWR', None, 'green', 'C965805', 'XL-1608SYGC-06'),
-        ('D7', 'R12', 'STATUS', 'LED_STATUS', 'yellow', 'C965802', 'XL-1608UYC-06'),
-        ('D8', 'R13', 'A', 'LED_A', 'green', 'C965805', 'XL-1608SYGC-06'),
-        ('D9', 'R14', 'B', 'LED_B', 'green', 'C965805', 'XL-1608SYGC-06')]):
+        ('D6', 'R11', 'PWR', None, 'white', 'C2290', 'KT-0603W'),
+        ('D7', 'R12', 'STATUS', 'LED_STATUS', 'red', 'C2286', 'KT-0603R'),
+        ('D8', 'R13', 'A', 'LED_A', 'white', 'C2290', 'KT-0603W'),
+        ('D9', 'R14', 'B', 'LED_B', 'white', 'C2290', 'KT-0603W')]):
     x = 254.0 + 45.72 * k
     cath = net or 'GND'
-    R(SH, x, 162.56, rref, '1k', '+3V3', 'LEDA_' + name, 'LED ' + name)
+    # white needs about 2.8 V: 220 ohm gives it 1 to 3 mA from 3.3 V; red gets 1.4 mA through 1 k
+    R(SH, x, 162.56, rref, '220' if val == 'white' else '1k', '+3V3', 'LEDA_' + name, 'LED ' + name)
     put(SH, x, 205.74, ref, 'Device:LED', name, 'LED_SMD:LED_0603_1608Metric', {1: cath, 2: 'LEDA_' + name}, rot=0,
-        fields=F(lcsc, mpn, 'XINGLIGHT', val + ' LED, ' + name))
+        fields=F(lcsc, mpn, 'KENTO', val + ' LED, ' + name))
 put(SH, 279.4, 228.6, 'J3', 'Connector_Generic:Conn_01x05', 'SWD', 'Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical',
     {1: '+3V3', 2: 'SWDIO', 3: 'SWCLK', 4: 'GND', 5: 'NRST'},
     fields=F('C492404', 'PZ254V-11-05P', 'XFCN', 'debug header, through hole'))
@@ -219,8 +220,8 @@ for i, (ch, y) in enumerate((('1', 58.42), ('2', 111.76))):
     R(SH, 114.3, y - 10.16, rs, '100k', jn, n, 'input series resistor', rot=90)
     R(SH, 137.16, y + 5.08, rd, '22k', n, 'GND', 'input divider')
     C(SH, 157.48, y + 5.08, c, '100n', n, 'GND', 'input filter')
-    put(SH, 193.04, y, d, 'Diode:BAT54S', 'BAT54S', 'Package_TO_SOT_SMD:SOT-23', {1: 'GND', 2: '+3V3', 3: n},
-        fields=F('C47546', 'BAT54S,215', 'Nexperia', 'clamp to GND and +3V3'))
+    put(SH, 193.04, y, d, 'Diode:BAV99', 'BAV99', 'Package_TO_SOT_SMD:SOT-23', {1: 'GND', 2: '+3V3', 3: n},
+        fields=F('C2500', 'BAV99,215', 'Nexperia', 'clamp to GND and +3V3'))
 for i, (ch, y) in enumerate((('1', 165.1), ('2', 215.9))):
     q, rg, rpd, d = (('Q1', 'R23', 'R24', 'D14') if ch == '1' else ('Q2', 'R25', 'R26', 'D15'))
     jn, n, g = 'OUT%s_J' % ch, 'OUT' + ch, 'OUT%s_G' % ch

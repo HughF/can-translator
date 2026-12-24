@@ -95,10 +95,10 @@ Datasheets are in `datasheets/` (mostly named by LCSC number). Stock and price: 
 | Y1 | 8 MHz 5032, X50328MSB2GI | C115962 | CL 20 pF, ESR 80 ohm, -40 to 85 C |
 | L1 | SWPA6045S330MT 33 uH | C83451 | Isat 1.65 A, Irms 1.45 A, DCR 0.178 ohm max |
 | D3, D4 | B5819W | C8598 | 40 V 1 A, VF 0.6 V max at 1 A |
-| D1, D5, D14, D15 | SS110 (100 V) | C2482 | 100 V, 1 A, VF 0.85 V max at 1 A |
+| D1, D5, D14, D15 | SS210 (100 V) | C14996 | 100 V, 2 A, VF 0.85 V at 2 A (JLC listing; datasheet not read) |
 | D2 | SMBJ33A | C224019 | 33 V stand-off, 53.3 V clamp |
 | D10, D11 | NUP2105L | C14486 | dual CAN line TVS, 24 V working, 40 V clamp at 5 A |
-| D12, D13 | BAT54S | C47546 | datasheet not read; standard series pair, KiCad symbol pinout |
+| D12, D13 | BAV99 | C2500 | series pair: pin 1 anode, pin 2 cathode, pin 3 common (Nexperia pinning) |
 | F1 | mSMD050-60V PPTC | C70113 | 0.5 A hold at 25 C (about 0.35 A at 60 C) |
 | J1 | Amphenol ATM13-12PA-BM03 | hand solder | hole positions from `datasheets/ATM13-12PA-BM01.pdf`; the drawing says its dimensions are for reference only |
 | J2 | TYPE-C-31-M-12 | C165948 | drawing only; KiCad footprint of this part used |
@@ -124,7 +124,7 @@ The TJA1051T/3 needs 4.5 to 5.5 V, so both ends are inside. SPEC.md's first valu
 dI = Vout (Vin - Vout) / (Vin L f) = 5.27 x 30.73 / (36 x 33e-6 x 700e3) = 0.19 A at 36 V in.
 Peak current 0.40 A at 0.3 A load, 0.70 A at 0.6 A; L1 saturates at 1.65 A.
 Input 2 x 2.2 uF 100 V + 100 nF 100 V; output 2 x 22 uF 25 V; boot 470 nF (datasheet allows 0.1 to
-1 uF, larger helps when VIN is close to VOUT); catch diode SS110.
+1 uF, larger helps when VIN is close to VOUT); catch diode SS210.
 
 ### Enable threshold
 
@@ -186,10 +186,11 @@ C = 2 (CL - Cstray) = 2 (20 - 3) = 34 pF, fitted 33 pF.
    and up.
 3. VSENSE lower resistor 10k, not 22k (see above).
 4. FB divider 30k / 5.1k, not 62k / 10k (see above).
-5. Series, catch and flyback diodes are 100 V SS110 (60 V was the minimum).
+5. Series, catch and flyback diodes are 100 V SS210 (60 V was the minimum).
 6. J1 and J2 use local footprints in `lib/can.pretty` (J1 drawn by `gen_fp.py`; J2 silk at the
    board edge moved to Fab).
-7. LEDs described as green are yellow-green (Vf 2.2 V); a pure green would be very dim at 3.3 V.
+7. LEDs are white (PWR, A, B) and red (STATUS), from JLCPCB's Basic list. White runs from 3.3 V
+   through 220 ohm at 1 to 3 mA, depending on its forward voltage (2.6 to 3.1 V).
 
 ## Open points, not verified
 

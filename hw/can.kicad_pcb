@@ -2611,7 +2611,7 @@
 				)
 			)
 		)
-		(property "Description" "green LED, PWR"
+		(property "Description" "white LED, PWR"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -2623,7 +2623,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C965805"
+		(property "LCSC" "C2290"
 			(at 0 0 90)
 			(layer "F.SilkS")
 			(hide yes)
@@ -2635,7 +2635,7 @@
 				)
 			)
 		)
-		(property "MPN" "XL-1608SYGC-06"
+		(property "MPN" "KT-0603W"
 			(at 0 0 90)
 			(layer "F.SilkS")
 			(hide yes)
@@ -2647,7 +2647,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "XINGLIGHT"
+		(property "Manufacturer" "KENTO"
 			(at 0 0 90)
 			(layer "F.SilkS")
 			(hide yes)
@@ -2841,7 +2841,7 @@
 				)
 			)
 		)
-		(property "Value" "SS110"
+		(property "Value" "SS210"
 			(at 0 2.6 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -2865,7 +2865,7 @@
 				)
 			)
 		)
-		(property "Description" "buck catch diode, 100 V 1 A"
+		(property "Description" "buck catch diode, 100 V 2 A"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -2877,7 +2877,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2482"
+		(property "LCSC" "C14996"
 			(at 0 0 90)
 			(layer "F.SilkS")
 			(hide yes)
@@ -2889,7 +2889,7 @@
 				)
 			)
 		)
-		(property "MPN" "SS110"
+		(property "MPN" "SS210"
 			(at 0 0 90)
 			(layer "F.SilkS")
 			(hide yes)
@@ -3169,7 +3169,7 @@
 				)
 			)
 		)
-		(property "Description" "green LED, B"
+		(property "Description" "white LED, B"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -3181,7 +3181,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C965805"
+		(property "LCSC" "C2290"
 			(at 0 0 90)
 			(layer "F.SilkS")
 			(hide yes)
@@ -3193,7 +3193,7 @@
 				)
 			)
 		)
-		(property "MPN" "XL-1608SYGC-06"
+		(property "MPN" "KT-0603W"
 			(at 0 0 90)
 			(layer "F.SilkS")
 			(hide yes)
@@ -3205,7 +3205,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "XINGLIGHT"
+		(property "Manufacturer" "KENTO"
 			(at 0 0 90)
 			(layer "F.SilkS")
 			(hide yes)
@@ -5279,7 +5279,7 @@
 				)
 			)
 		)
-		(property "Value" "BAT54S"
+		(property "Value" "BAV99"
 			(at 0 2.4 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -5315,7 +5315,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C47546"
+		(property "LCSC" "C2500"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -5327,7 +5327,7 @@
 				)
 			)
 		)
-		(property "MPN" "BAT54S,215"
+		(property "MPN" "BAV99,215"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -10059,7 +10059,7 @@
 				)
 			)
 		)
-		(property "Description" "green LED, A"
+		(property "Description" "white LED, A"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -10071,7 +10071,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C965805"
+		(property "LCSC" "C2290"
 			(at 0 0 90)
 			(layer "F.SilkS")
 			(hide yes)
@@ -10083,7 +10083,7 @@
 				)
 			)
 		)
-		(property "MPN" "XL-1608SYGC-06"
+		(property "MPN" "KT-0603W"
 			(at 0 0 90)
 			(layer "F.SilkS")
 			(hide yes)
@@ -10095,7 +10095,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "XINGLIGHT"
+		(property "Manufacturer" "KENTO"
 			(at 0 0 90)
 			(layer "F.SilkS")
 			(hide yes)
@@ -11921,7 +11921,7 @@
 				)
 			)
 		)
-		(property "Value" "SS110"
+		(property "Value" "SS210"
 			(at 0 2.6 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -11957,7 +11957,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2482"
+		(property "LCSC" "C14996"
 			(at 0 0 180)
 			(layer "F.SilkS")
 			(hide yes)
@@ -11969,7 +11969,7 @@
 				)
 			)
 		)
-		(property "MPN" "SS110"
+		(property "MPN" "SS210"
 			(at 0 0 180)
 			(layer "F.SilkS")
 			(hide yes)
@@ -13692,7 +13692,7 @@
 				)
 			)
 		)
-		(property "Value" "1k"
+		(property "Value" "220"
 			(at 0 1.43 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -13728,7 +13728,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C21190"
+		(property "LCSC" "C22962"
 			(at 0 0 270)
 			(layer "F.SilkS")
 			(hide yes)
@@ -13740,7 +13740,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF1001T5E"
+		(property "MPN" "0603WAF2200T5E"
 			(at 0 0 270)
 			(layer "F.SilkS")
 			(hide yes)
@@ -18247,7 +18247,7 @@
 				)
 			)
 		)
-		(property "Description" "yellow LED, STATUS"
+		(property "Description" "red LED, STATUS"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -18259,7 +18259,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C965802"
+		(property "LCSC" "C2286"
 			(at 0 0 90)
 			(layer "F.SilkS")
 			(hide yes)
@@ -18271,7 +18271,7 @@
 				)
 			)
 		)
-		(property "MPN" "XL-1608UYC-06"
+		(property "MPN" "KT-0603R"
 			(at 0 0 90)
 			(layer "F.SilkS")
 			(hide yes)
@@ -18283,7 +18283,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "XINGLIGHT"
+		(property "Manufacturer" "KENTO"
 			(at 0 0 90)
 			(layer "F.SilkS")
 			(hide yes)
@@ -21779,7 +21779,7 @@
 				)
 			)
 		)
-		(property "Value" "SS110"
+		(property "Value" "SS210"
 			(at 0 2.6 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -21815,7 +21815,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2482"
+		(property "LCSC" "C14996"
 			(at 0 0 180)
 			(layer "F.SilkS")
 			(hide yes)
@@ -21827,7 +21827,7 @@
 				)
 			)
 		)
-		(property "MPN" "SS110"
+		(property "MPN" "SS210"
 			(at 0 0 180)
 			(layer "F.SilkS")
 			(hide yes)
@@ -23664,7 +23664,7 @@
 				)
 			)
 		)
-		(property "Value" "1k"
+		(property "Value" "220"
 			(at 0 1.43 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -23700,7 +23700,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C21190"
+		(property "LCSC" "C22962"
 			(at 0 0 270)
 			(layer "F.SilkS")
 			(hide yes)
@@ -23712,7 +23712,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF1001T5E"
+		(property "MPN" "0603WAF2200T5E"
 			(at 0 0 270)
 			(layer "F.SilkS")
 			(hide yes)
@@ -24212,7 +24212,7 @@
 				)
 			)
 		)
-		(property "Value" "1k"
+		(property "Value" "220"
 			(at 0 1.43 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -24248,7 +24248,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C21190"
+		(property "LCSC" "C22962"
 			(at 0 0 270)
 			(layer "F.SilkS")
 			(hide yes)
@@ -24260,7 +24260,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF1001T5E"
+		(property "MPN" "0603WAF2200T5E"
 			(at 0 0 270)
 			(layer "F.SilkS")
 			(hide yes)
@@ -24446,7 +24446,7 @@
 				)
 			)
 		)
-		(property "Value" "SS110"
+		(property "Value" "SS210"
 			(at 0 2.6 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -24470,7 +24470,7 @@
 				)
 			)
 		)
-		(property "Description" "reverse-polarity series diode, 100 V 1 A"
+		(property "Description" "reverse-polarity series diode, 100 V 2 A"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -24482,7 +24482,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2482"
+		(property "LCSC" "C14996"
 			(at 0 0 180)
 			(layer "F.SilkS")
 			(hide yes)
@@ -24494,7 +24494,7 @@
 				)
 			)
 		)
-		(property "MPN" "SS110"
+		(property "MPN" "SS210"
 			(at 0 0 180)
 			(layer "F.SilkS")
 			(hide yes)
@@ -26578,7 +26578,7 @@
 				)
 			)
 		)
-		(property "Value" "BAT54S"
+		(property "Value" "BAV99"
 			(at 0 2.4 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -26614,7 +26614,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C47546"
+		(property "LCSC" "C2500"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -26626,7 +26626,7 @@
 				)
 			)
 		)
-		(property "MPN" "BAT54S,215"
+		(property "MPN" "BAV99,215"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)

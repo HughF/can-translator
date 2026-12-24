@@ -4,6 +4,8 @@
 #   make layout   place, route, finish, silk -> can.kicad_pcb  (OVERWRITES it)
 #   make drc      DRC (refilled, with parity) + via-in-pad / corner / pad-edge checks
 #   make fab      fab/: gerbers zip, JLC BOM and CPL
+#   make sync     after a part swap that keeps footprint and nets: copy values and part
+#                 numbers from the schematic to can.kicad_pcb without re-routing, then DRC
 #   make cost     price the BOM for 5 boards
 #   make render   renders/
 TOOLS  := ../../kicad-scripted-pcb/tools
@@ -13,7 +15,7 @@ B      := build
 Q      := 2>&1 | grep -v 'assert\|Debug' || true
 LAYERS := F.Cu,In1.Cu,In2.Cu,B.Cu
 
-.PHONY: sch place layout drc fab cost render
+.PHONY: sch place layout drc fab cost render sync
 sch:
 	@mkdir -p $(B)
 	sh mk_sch.sh
@@ -48,3 +50,6 @@ render:
 	for l in F In1 In2 B; do W=1600 sh $(TOOLS)/render.sh can.kicad_pcb renders/copper_$$l.png $$l.Cu,Edge.Cuts; done
 	kicad-cli pcb render --side top -o renders/3d_top.png can.kicad_pcb >/dev/null
 	kicad-cli pcb render --side bottom -o renders/3d_bottom.png can.kicad_pcb >/dev/null
+sync: sch
+	$(PYTHON) sync_fields.py $(Q)
+	$(MAKE) drc

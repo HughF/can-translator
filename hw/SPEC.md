@@ -122,7 +122,7 @@ class ESD array to PA12/PA11, routed as a pair. Shield to GND through 1 M parall
 
 ## Inputs IN1, IN2
 
-J1 pin -> 100 k -> node -> 22 k to GND, 100 nF to GND, BAT54S clamp to +3V3 and GND ->
+J1 pin -> 100 k -> node -> 22 k to GND, 100 nF to GND, BAV99 clamp to +3V3 and GND (silicon diodes: the node can reach 3.9 V, and the 100 k series resistor keeps the current into the MCU pin under 0.4 mA against its 5 mA limit) ->
 ADC pin.
 
 ## Outputs OUT1, OUT2
@@ -133,7 +133,8 @@ Schottky (>= 60 V, 1 A) from drain to VPROT.
 
 ## Indicators, debug
 
-- LEDs 0603 with 1 k: PWR (green, on +3V3), STATUS (blue or yellow), A (green), B (green).
+- LEDs 0603: PWR (white, on +3V3), STATUS (red), A (white), B (white). White and red are the
+  only 0603 colours in JLCPCB's Basic list. 220 ohm for white, 1 k for red.
   MCU drives the cathode side low to light.
 - J3 debug: 1x5 2.54 mm header: +3V3, SWDIO, SWCLK, GND, NRST.
 - Test pads: +5V, +3V3, GND, VPROT, UART TX (PA9), UART RX (PA10).

@@ -2041,7 +2041,7 @@
 				)
 			)
 		)
-		(property "Value" "SS110"
+		(property "Value" "SS210"
 			(at 86.36 59.68 0)
 			(effects
 				(font
@@ -2067,7 +2067,7 @@
 				)
 			)
 		)
-		(property "Description" "reverse-polarity series diode, 100 V 1 A"
+		(property "Description" "reverse-polarity series diode, 100 V 2 A"
 			(at 86.36 55.88 0)
 			(hide yes)
 			(effects
@@ -2076,7 +2076,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2482"
+		(property "LCSC" "C14996"
 			(at 86.36 55.88 0)
 			(hide yes)
 			(effects
@@ -2085,7 +2085,7 @@
 				)
 			)
 		)
-		(property "MPN" "SS110"
+		(property "MPN" "SS210"
 			(at 86.36 55.88 0)
 			(hide yes)
 			(effects
@@ -3747,7 +3747,7 @@
 				)
 			)
 		)
-		(property "Value" "SS110"
+		(property "Value" "SS210"
 			(at 307.34 87.62 0)
 			(effects
 				(font
@@ -3773,7 +3773,7 @@
 				)
 			)
 		)
-		(property "Description" "buck catch diode, 100 V 1 A"
+		(property "Description" "buck catch diode, 100 V 2 A"
 			(at 307.34 83.82 0)
 			(hide yes)
 			(effects
@@ -3782,7 +3782,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2482"
+		(property "LCSC" "C14996"
 			(at 307.34 83.82 0)
 			(hide yes)
 			(effects
@@ -3791,7 +3791,7 @@
 				)
 			)
 		)
-		(property "MPN" "SS110"
+		(property "MPN" "SS210"
 			(at 307.34 83.82 0)
 			(hide yes)
 			(effects
