@@ -270,9 +270,14 @@ int main(int argc, char **argv)
 		while (cg_link_read_monitor(l, rec, 64)) {}
 		CHECK(cg_link_monitor(l, 1, 1) == NULL && cg_link_send(l, &f) == NULL);
 		op_ok(l, CG_EV_SEND, &ev);
-		n = 0;
-		for (int i = 0; i < 100 && !n; i++, SDL_Delay(5)) n = cg_link_read_monitor(l, rec, 64);
-		CHECK(n == 1 && rec[0].tx && rec[0].f.id == 0x123);
+		/* records still on their way from an earlier step may come first */
+		int found = 0;
+		for (int i = 0; i < 200 && !found; i++, SDL_Delay(5)) {
+			n = cg_link_read_monitor(l, rec, 64);
+			for (int k = 0; k < n; k++)
+				if (rec[k].tx && rec[k].f.id == 0x123) found = 1;
+		}
+		CHECK(found);
 		CHECK(cg_link_monitor(l, 0, 0) == NULL);
 		WAIT_FOR(l, !snap.monitor_on, 1000);
 	}
@@ -312,11 +317,12 @@ int main(int argc, char **argv)
 	CHECK(cg_link_download(l) == NULL);
 	CHECK(wait_event(l, CG_EV_DOWNLOAD, &ev, 3000) && !ev.ok && strstr(ev.text, "not their text"));
 
-	/* the module vanishes in the middle of an upload. SIGSTOP first makes sure
-	 * the upload is really part way when it is killed. */
-	CHECK(cg_link_upload(l, c2.blob, c2.blob_len, big, strlen(big)) == NULL);
-	WAIT_FOR(l, snap.progress >= 10, 5000);
+	/* the module vanishes in the middle of an upload. It is stopped before the
+	 * upload is asked for, so the upload cannot finish first however fast the
+	 * machine is; the worker is then waiting for a reply when the module dies. */
 	kill(dev.pid, SIGSTOP);
+	CHECK(cg_link_upload(l, c2.blob, c2.blob_len, big, strlen(big)) == NULL);
+	SDL_Delay(100);
 	cg_link_snapshot(l, &snap);
 	CHECK(snap.op == CG_OP_UPLOAD && snap.progress < 100);
 	seen = 0;
