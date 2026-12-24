@@ -164,7 +164,7 @@ C = 2 (CL - Cstray) = 2 (20 - 3) = 34 pF, fitted 33 pF.
   bootloader entry with BOOT0.
 - The input protection is not an ISO 7637-2 / load-dump design.
 - At VIN = 6 V the buck is close to dropout.
-- Low JLC stock noted on 2026-12-24: D2 (C224019) 44, C1/C2 (C170101) 236.
+- Ordering steps, options, stock and price: `fab/ORDERING.md`.
 - Check the J1 footprint against a real part before ordering boards.
 - The buck converter's ripple and EMI are not measured.
 - Many reference designators are hidden on the silk for lack of room.
